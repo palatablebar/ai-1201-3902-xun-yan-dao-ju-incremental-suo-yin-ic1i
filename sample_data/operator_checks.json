@@ -1,0 +1,10 @@
+{
+  "accept": {
+    "depot": "dock-a"
+  },
+  "deny": {
+    "depot": "dock-b"
+  },
+  "reason": "PICKUP_DEPOT_MISMATCH",
+  "evidence": "verified_depot"
+}

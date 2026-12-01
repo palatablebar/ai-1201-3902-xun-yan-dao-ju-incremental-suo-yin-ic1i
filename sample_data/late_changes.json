@@ -1,0 +1,65 @@
+{
+  "expected_epoch": 1,
+  "operator": "evening-desk",
+  "records": [
+    {
+      "key": "first",
+      "revision": 2,
+      "title": "折叠月台入库三米",
+      "body": "折叠月台入库三米。月台只有完成箱号和铰链复验才能接单。",
+      "region": "central",
+      "group": "platform",
+      "roles": [],
+      "tags": [
+        "折叠月台",
+        "舞台构件"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "舞台构件"
+      },
+      "starts": 11000,
+      "ends": 14700,
+      "attributes": {
+        "clock": {
+          "observed_at": 14000,
+          "value": 0.99
+        },
+        "disposition": "quarantine",
+        "clearance_revision": 1,
+        "custody_scans": [
+          {
+            "sequence": 1,
+            "timestamp": 11300,
+            "event": "dispatch",
+            "depot": "dock-a"
+          },
+          {
+            "sequence": 2,
+            "timestamp": 11400,
+            "event": "arrive",
+            "depot": "dock-a"
+          },
+          {
+            "sequence": 3,
+            "timestamp": 11500,
+            "event": "inspect",
+            "depot": "dock-a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "delayed-error",
+      "title": "折叠月台入库三米",
+      "starts": 15001,
+      "ends": 15000
+    }
+  ],
+  "remove": [
+    {
+      "key": "unrelated",
+      "revision": 2
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "expected_epoch": 0,
+  "operator": "duty-desk",
+  "records": [
+    {
+      "key": "first",
+      "revision": 1,
+      "title": "折叠月台入库三米",
+      "body": "折叠月台入库三米。月台只有完成箱号和铰链复验才能接单。",
+      "region": "central",
+      "group": "platform",
+      "roles": [],
+      "tags": [
+        "折叠月台",
+        "舞台构件"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "舞台构件"
+      },
+      "starts": 11000,
+      "ends": 14700,
+      "attributes": {
+        "clock": {
+          "observed_at": 11990,
+          "value": 0.9,
+          "slot_at": 12400
+        },
+        "disposition": "released",
+        "clearance_revision": 1,
+        "custody_scans": [
+          {
+            "sequence": 1,
+            "timestamp": 11300,
+            "event": "dispatch",
+            "depot": "dock-a"
+          },
+          {
+            "sequence": 2,
+            "timestamp": 11400,
+            "event": "arrive",
+            "depot": "dock-a"
+          },
+          {
+            "sequence": 3,
+            "timestamp": 11500,
+            "event": "inspect",
+            "depot": "dock-a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "private",
+      "revision": 1,
+      "title": "折叠月台临时转场",
+      "body": "折叠月台临时转场。月台只有完成箱号和铰链复验才能接单。\n内部协调记录待复核。",
+      "region": "central",
+      "group": "platform",
+      "roles": [
+        "internal"
+      ],
+      "tags": [
+        "折叠月台",
+        "舞台构件"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "舞台构件"
+      },
+      "starts": 11060,
+      "ends": 15200,
+      "attributes": {
+        "clock": {
+          "observed_at": 11190,
+          "value": 0.8200000000000001,
+          "slot_at": 14000
+        },
+        "disposition": "released",
+        "clearance_revision": 1
+      }
+    },
+    {
+      "key": "backup",
+      "revision": 1,
+      "title": "折叠月台归还待验",
+      "body": "折叠月台归还待验。月台只有完成箱号和铰链复验才能接单。\n备选项应由当班人员确认，接受现场更改。",
+      "region": "central",
+      "group": "frame",
+      "roles": [],
+      "tags": [
+        "折叠月台",
+        "舞台构件"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "舞台构件"
+      },
+      "starts": 11120,
+      "ends": 15700,
+      "attributes": {
+        "clock": {
+          "observed_at": 10390,
+          "value": 0.74,
+          "slot_at": 15600
+        },
+        "disposition": "released",
+        "clearance_revision": 1
+      }
+    },
+    {
+      "key": "unrelated",
+      "revision": 1,
+      "title": "八孔灯架可借",
+      "body": "八孔灯架可借。请携带当班签收记录。",
+      "region": "central",
+      "group": "light",
+      "roles": [],
+      "tags": [
+        "八孔灯架可借",
+        "舞台构件"
+      ],
+      "facets": {
+        "route": "transfer",
+        "class": "舞台构件"
+      },
+      "starts": 11180,
+      "ends": 16200,
+      "attributes": {
+        "clock": {
+          "observed_at": 9590,
+          "value": 0.66,
+          "slot_at": 17200
+        },
+        "disposition": "released",
+        "clearance_revision": 1
+      }
+    }
+  ],
+  "policy": {
+    "aliases": {
+      "便携月台": "折叠月台"
+    },
+    "selection": {},
+    "guard": {},
+    "signal": {},
+    "operation": {}
+  }
+}

@@ -15,7 +15,14 @@ class RunKey:
     def build(cls, request, snapshot):
         payload = asdict(request)
         request_hash = fingerprint(payload)
-        return cls(request.request_id or request_hash, request_hash, snapshot.epoch, snapshot.version, request.at)
+        if request.request_id and not request.cursor:
+            # 普通决定以调用方 request_id 为幂等键，同代际内必须绑定同一请求体。
+            name = request.request_id
+        else:
+            # 无 request_id，或翻页请求携带游标：每一页是独立决定，
+            # 用请求体哈希作为运行键，避免同一 request_id 绑定不同游标体。
+            name = request_hash
+        return cls(name, request_hash, snapshot.epoch, snapshot.version, request.at)
 
 
 @dataclass(frozen=True)

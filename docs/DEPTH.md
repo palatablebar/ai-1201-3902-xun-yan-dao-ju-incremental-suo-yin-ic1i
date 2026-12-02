@@ -26,5 +26,9 @@
 | TRAP-43 | 空查询无候选也有确定结果 | `src/propreturn/stock_postings/service.py` | `tests/test_stock_postings.py::TestRetrieval::test_empty_request_distinct_from_dirty_row` |
 | TRAP-53 | 加入其他候选不改变已存在候选的信号 | `src/propreturn/transfer_clock/service.py` | `tests/test_transfer_clock.py::TestSignal::test_candidate_invariance_in_mixed_batch` `tests/test_stock_postings.py::TestRetrieval::test_delta_matches_full_snapshot` |
 | TRAP-54 | 修改字典后下游不复用上一份索引 | `src/propreturn/stock_postings/service.py` | `tests/test_stock_postings.py::TestRetrieval::test_upstream_dictionary_replacement` |
+| TRAP-57 | 复合名夹带尺寸/仓位时整串别名失效、限定词抬高门槛，长尾替补召回不到；放宽后杂项污染翻页 | `src/propreturn/stock_postings/query_plan.py` `src/propreturn/stock_postings/postings.py` | `tests/test_agent_compound_paging.py::TestCompoundRecall` |
+| TRAP-58 | 空查或无有效词不得回退吐全库 | `src/propreturn/stock_postings/query_plan.py` `src/propreturn/stock_postings/postings.py` | `tests/test_agent_compound_paging.py::TestEmptyQueryStable` |
+| TRAP-59 | 固定代际翻到末页须无重无漏、页校验和与整段校验和一致 | `src/propreturn/shelf_order/cursor.py` | `tests/test_agent_compound_paging.py::TestPaginationInvariants::test_full_walk_has_no_duplicate_no_missing_and_consistent_checksums` |
+| TRAP-60 | 代际或追问词更新后旧游标必须立即拒翻；同一 request_id 的游标页不得误触幂等复用 | `src/propreturn/shelf_order/cursor.py` `src/propreturn/circulation_log/contracts.py` | `tests/test_agent_compound_paging.py::TestPaginationInvariants` `tests/test_agent_compound_paging.py::TestHttpPagingEntry` |
 
 发布安装同一个版本的索引、信号、限制与排序策略。服务以一次读取获得内容和实时限制，每张回执记录使用的版本与激活代际。

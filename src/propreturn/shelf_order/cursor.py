@@ -76,9 +76,26 @@ def checkpoints(page, anchor):
             'last_score':scores[-1],'tied_within_page':ties}
 
 
+def collection_checksum(ordered, anchor):
+    """固定代际+请求身份下整条有序结果的校验和。
+
+    每一页都携带同一个值；逐页翻完后拼接的键/修订/序号/分数必须能
+    复算到它，用于证明跨页无重无漏且顺序一致。
+    """
+    seals = [fingerprint([hit.key, hit.row['revision'], position + 1, round(hit.score, 7)])
+             for position, hit in enumerate(ordered)]
+    return fingerprint([anchor, seals])
+
+
+def verify_page(page, anchor):
+    integrity = page.get('integrity') or {}
+    return checkpoints(page['items'], anchor)['checksum'] == integrity.get('checksum')
+
+
 def bound_browse(items, start, limit, stamp, count):
     fold = browse(items,start,limit,stamp)
     fold['integrity'] = checkpoints(fold['items'],stamp)
+    fold['integrity']['collection_checksum'] = collection_checksum(items, stamp)
     fold['omitted_after_cap'] = max(0,count-len(items))
     if not fold['items'] and bool(count):
         fold['page_state'] = 'end_of_results'

@@ -3,7 +3,7 @@ from pathlib import Path
 
 from .model import Candidate, Conflict, Missing, Request, identifier, integer, mapping
 from .prop_generations.service import Catalog
-from .stock_postings.service import compile_index, inspect_query
+from .stock_postings.service import compile_index, inspect_query, validate_policy as check_search
 from .transfer_clock.service import distribution, epoch_horizon, validate as check_signal
 from .recall_notices.service import available, eligible_revision, validate as check_rules
 from .shelf_order.service import choose_with_metrics, validate as check_ranking
@@ -13,7 +13,7 @@ from .transfer_verification.service import assess, validate as check_operation
 
 
 def prepare(records, options, before, changes):
-    for verify in (check_rules,check_signal,check_ranking,check_operation):
+    for verify in (check_rules,check_signal,check_ranking,check_operation,check_search):
         verify(options)
     return compile_index(records,options,before,changes)
 

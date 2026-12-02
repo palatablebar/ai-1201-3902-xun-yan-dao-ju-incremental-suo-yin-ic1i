@@ -1,22 +1,8 @@
 from collections import Counter, defaultdict
 from math import log1p
-import re
 
 from ..model import Candidate, fingerprint
-from .contracts import normalized
-
-
-def lex(value):
-    parts = re.findall(r'[a-z0-9]+|[\u3400-\u9fff]+|[^\W\d_]+', normalized(value))
-    found = []
-    for part in parts:
-        if re.fullmatch(r'[\u3400-\u9fff]+', part):
-            found.extend(part[i:i+2] for i in range(len(part)-1))
-            if len(part) == 1:
-                found.append(part)
-        else:
-            found.append(part)
-    return found
+from .query_plan import build_query_plan, lex
 
 
 def frequencies(row):
@@ -69,11 +55,14 @@ def passages_for_key(terms, rows, key):
             'boost': .08*len(hit)/len(terms)}
 
 
-def query(index, rows, request):
-    keyword = normalized(request.query)
-    terms = list(dict.fromkeys(lex(index['aliases'].get(keyword, keyword))))[:index['cap']]
-    if not terms or not rows:
+def query(index, rows, request, policy=None):
+    if not rows:
         return []
+    plan = build_query_plan(request, index, policy)
+    if not plan.valid or not plan.terms:
+        # 空查、纯标点或没有有效核心词时稳定返回空，不回退全库。
+        return []
+    terms = list(plan.terms)
     by_key, traced = defaultdict(float), defaultdict(list)
     count = len(rows)
     mean = sum(index['lengths'][key] for key in rows) / count
@@ -84,11 +73,14 @@ def query(index, rows, request):
             norm = 1.2 * (.25 + .75 * index['lengths'][key] / mean)
             by_key[key] += rarity * (hits * 2.2) / (hits + norm)
             traced[key].append(token)
-    minimum = max(1, (len(terms)+1)//2)
+    core_terms = set(plan.core)
     shortlist = []
     for document, strength in by_key.items():
         evidence = traced[document]
-        if len(evidence) < minimum:
+        core_hits = {token for token in evidence if token in core_terms}
+        # 准入只看道具核心身份的覆盖度；尺寸/仓位/追问词参与打分与排序，
+        # 不会抬高准入门槛，也不能把只撞上限定词的杂项带进候选。
+        if len(core_hits) < plan.core_required:
             continue
         detail = passages_for_key(terms, rows, document)
         sources = ({'type':'posting','terms':evidence,'covered':len(evidence),'wanted':len(terms)}, detail)

@@ -1,5 +1,10 @@
-from .contracts import SearchPolicy
+from .contracts import SearchPolicy, term_evidence
 from .postings import build, query
+from .query_plan import QueryConfig, build_query_plan
+
+
+def validate_policy(policy):
+    return QueryConfig.load(policy)
 
 
 def compile_index(rows, rules, previous, changed):
@@ -10,13 +15,14 @@ def compile_index(rows, rules, previous, changed):
 def retrieve(snapshot, request):
     if not snapshot.rows:
         return []
-    return query(snapshot.index, snapshot.rows, request)
+    return query(snapshot.index, snapshot.rows, request, snapshot.policy)
 
 
 def inspect_query(snapshot, request):
-    from .contracts import term_evidence
     results = retrieve(snapshot, request)
-    return results, {'methods': term_evidence(results), 'catalog_generation': snapshot.version, **candidate_groups(results)}
+    plan = build_query_plan(request, snapshot.index, snapshot.policy)
+    return results, {'methods': term_evidence(results), 'catalog_generation': snapshot.version,
+                     'query_plan': plan.describe(), **candidate_groups(results)}
 
 
 def candidate_groups(results):
